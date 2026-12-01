@@ -21,7 +21,7 @@ channels:
 dependencies:
   - python=3.12
   - pip
-  - ffmpeg          # pydub shells out to it in the week-10 audio notebook
+  - ffmpeg          # decodes the pulsar mp3s in week-10/02
   - hdf5            # h5py builds against it
   - pip:
       - -r requirements.txt

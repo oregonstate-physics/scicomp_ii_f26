@@ -2,7 +2,10 @@ FROM mcr.microsoft.com/devcontainers/python:1-3.12-bookworm
 
 # Two system libraries the Python packages cannot supply themselves:
 #   libhdf5-dev  -- HDF5 headers, so h5py can build against the system library
-#   ffmpeg       -- pydub shells out to it to render audio (week 10)
+#   ffmpeg       -- decodes the pulsar mp3s in week-10/02. The notebook falls
+#                   back to the imageio-ffmpeg wheel when no system ffmpeg
+#                   exists (the JupyterHub case), so this is a convenience
+#                   here, not a hard requirement.
 #
 # These used to come from ghcr.io/rocker-org/devcontainer-features/apt-packages.
 # That feature is gone because `apt-get update` cannot succeed in this base image

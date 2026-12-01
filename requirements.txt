@@ -51,7 +51,13 @@ importlib_resources
 # --- signal processing ---
 gwpy                    # LIGO strain data (week 10); was missing, so
                         # week-10/03-notch-filters-ligo.ipynb could not run
-pydub                   # audio rendering (week 10); needs ffmpeg on the system
+# NOT pydub: it shells out to ffprobe for metadata, and the only way to get
+# ffmpeg onto the JupyterHub (read-only /opt/conda, no apt) is the imageio-ffmpeg
+# wheel, which bundles ffmpeg but not ffprobe. week-10/02 decodes the pulsar mp3s
+# with ffmpeg directly instead, and reads the result with scipy.io.wavfile.
+# imageio-ffmpeg has no dependencies of its own, so it is safe to add to a shared
+# environment; the notebook prefers a system ffmpeg when one exists.
+imageio-ffmpeg          # static ffmpeg binary for the week-10 audio notebook
 
 # --- notebook environment ---
 jupyterlab
